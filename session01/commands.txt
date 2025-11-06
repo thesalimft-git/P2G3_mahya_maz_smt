@@ -1,0 +1,14 @@
+python --version
+which python
+
+pip --version
+python -m pip install --upgrade pip
+
+python -m venv .venv
+soure .venv/Scripts/active
+deactivate
+
+pip freeze
+pip freeze > requirements.txt
+pip install -r requirements.txt
+
