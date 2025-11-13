@@ -1,0 +1,3 @@
+git branch ==> list branch active
+git branch sali ==> create a branch with name sali
+git checkout sali ==> switch between branch
