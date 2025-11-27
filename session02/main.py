@@ -1,9 +1,16 @@
-Tasks = [
-    {'title': 'buy food', 'status': 'pending'},
-    {'title': 'call mom', 'status': 'deleted'},
-    {'title': 'post packet', 'status': 'completed'},
-]
+# Tasks = [
+#     {'title': 'buy food', 'status': 'pending'},
+#     {'title': 'call mom', 'status': 'deleted'},
+#     {'title': 'post packet', 'status': 'completed'},
+# ]
 
+from data_manager import DataManager
+
+dm = DataManager()
+
+Tasks = dm.read_file()
+if not Tasks:
+    Tasks = []
 
 
 def show_menu():
@@ -51,22 +58,30 @@ def delete_task():
         print('id is not valid')
 
 def main():
-    while True:
-        show_menu()
-        command = input('what you want to do: ')
-        match command:
-            case '1':
-                view_tasks()
-            case '2':
-                add_task()
-            case '3':
-                complete_task()
-            case '4':
-                delete_task()
-            case '5':
-                break
-            case _:
-                print('invalid input')
+    with open('data.json', 'w') as f:
+        while True:
             
+            show_menu()
+            command = input('what you want to do: ')
+            match command:
+                case '1':
+                    view_tasks()
+                case '2':
+                    add_task()
+                case '3':
+                    complete_task()
+                case '4':
+                    delete_task()
+                case '5':
+                    dm.write_file(Tasks)
+                    break
+                case _:
+                    print('invalid input')
+                
             
 main()
+
+
+
+
+
